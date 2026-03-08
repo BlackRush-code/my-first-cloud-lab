@@ -1,0 +1,8 @@
+provider_installation {
+  network_mirror {
+    url = "https://terraform-mirror.yandexcloud.net/"
+  }
+  direct {
+    exclude = ["registry.opentofu.org/*/*", "registry.terraform.io/*/*"]
+  }
+}

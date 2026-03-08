@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  # Наше эмулированное облако
+  localstack:
+    image: localstack/localstack:latest
+    container_name: my_cloud_provider
+    ports:
+      - "4566:4566"            # API для OpenTofu
+      - "8080:80"              # Проброс нашего будущего сайта
+    environment:
+      - SERVICES=ec2,s3        # Запускаем только нужные сервисы
+      - DEBUG=1
+    volumes:
+      - "./localstack_data:/var/lib/localstack" # Сохраняем состояние облака на диск
+
+  # (Опционально) Контейнер с Ansible, который будет настраивать облако
+  # Но пока оставим Ansible в WSL, так тебе будет проще дебажить.
